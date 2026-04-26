@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main-layout}">
+<head>
+    <title>Chi tiết Voucher</title>
+</head>
+<body>
+
+<div layout:fragment="content">
+
+    <div class="alert-success">
+        <strong>Thành công!</strong> Mã giảm giá đã được tạo.
+    </div>
+
+    <div class="ticket">
+        <p class="ticket-label">Voucher Code</p>
+        <h1 class="ticket-code" th:text="${voucher.voucherCode}">CODE</h1>
+
+        <div class="ticket-divider"></div>
+
+        <div class="ticket-details">
+            <div>
+                <span>Giảm giá</span>
+                <strong th:text="${#numbers.formatDecimal(voucher.discountAmount, 0, 'COMMA', 0, 'POINT')} + ' đ'">0 đ</strong>
+            </div>
+            <div class="right">
+                <span>Trạng thái</span>
+                <span th:if="${voucher.active}" class="badge success">Đang hoạt động</span>
+                <span th:unless="${voucher.active}" class="badge inactive">Chưa kích hoạt</span>
+            </div>
+        </div>
+    </div>
+
+    <a th:href="@{/merchant/voucher/add}" class="btn-back">&larr; Tạo thêm mã mới</a>
+
+</div>
+
+</body>
+</html>

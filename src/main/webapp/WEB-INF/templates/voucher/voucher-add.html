@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main-layout}">
+<head>
+    <title>Thêm Mã Giảm Giá</title>
+</head>
+<body>
+
+<div layout:fragment="content">
+
+    <div class="card">
+        <div class="card-header">
+            <h2 style="margin: 0;">Tạo Mã Giảm Giá Mới</h2>
+        </div>
+
+        <div class="card-body">
+            <form th:action="@{/merchant/voucher/save}" th:object="${voucher}" method="POST">
+
+                <div class="form-group">
+                    <label th:for="voucherCode">Mã Voucher (Code)</label>
+                    <input type="text" id="voucherCode" th:field="*{voucherCode}" placeholder="VD: RIKKEI50K" required>
+                </div>
+
+                <div class="form-group">
+                    <label th:for="discountAmount">Số Tiền Giảm (VND)</label>
+                    <input type="number" id="discountAmount" th:field="*{discountAmount}" placeholder="VD: 50000" required>
+                </div>
+
+                <div class="switch-group">
+                    <label class="switch">
+                        <input type="checkbox" th:field="*{active}" id="active">
+                        <span class="slider"></span>
+                    </label>
+                    <label class="switch-label" for="active">Kích hoạt ngay</label>
+                </div>
+
+                <button type="submit" class="btn-submit">Lưu Voucher</button>
+
+            </form>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
